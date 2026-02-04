@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Veux-tu être mon Valentin ?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sun: #ffe57f;
+      --pv-bg: #e0e0e0;
+      --pv-fill: #63b5f6;
+      --pv-warn: #ffa726;
+      --pv-danger: #de2a26;
+      --main-radius: 20px;
+      --blue-dark: #123363;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      min-width: 100vw;
+    }
+    body {
+      min-height: 100vh;
+      min-width: 100vw;
+      font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: url("https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1500&q=80") center/cover no-repeat fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255, 0.67);
+      z-index: 0;
+    }
+    .topbar {
+      margin-top: 24px;
+      font-size: 1.22rem;
+      color: #ffb300;
+      font-family: inherit;
+      letter-spacing: .5px;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(255,248,220,0.88);
+      border-radius: 9px;
+      padding: 5px 24px;
+      box-shadow: 0 2px 8px #ffc10733;
+      max-width: 99vw;
+      z-index: 2;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive, serif;
+      color: #123363;
+      font-size: 2.15rem;
+      margin: 28px 0 18px 0;
+      font-weight: normal;
+      letter-spacing: 1.2px;
+      text-align: center;
+      padding: 9px 12px;
+      text-shadow: 1px 3px 6px #fffefe;
+      background: rgba(255,255,255,0.94);
+      border-radius: 14px;
+      max-width: 97vw;
+      z-index: 2;
+      position: relative;
+    }
+    .main-card {
+      z-index:2;
+      position:relative;
+      background: rgba(255,255,245,0.97);
+      border-radius: 28px;
+      margin-bottom:40px;
+      box-shadow: 0 2px 18px rgb(210 200 80 / 16%);
+      backdrop-filter: blur(0.5px);
+      padding: 22px 18px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 560px;
+      width: 95vw;
+    }
+    .btns {
+      display: flex;
+      gap: 18px;
+      margin: 22px auto 0 auto;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index:2;
+      position:relative;
+    }
+    .yes-btn {
+      font-family: inherit;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: var(--main-radius);
+      padding: 15px 38px;
+      font-weight: 600;
+      transition: all .19s cubic-bezier(.77,0,.18,1);
+      box-shadow: 0 3px 13px rgba(64,123,167, 0.10);
+      background: linear-gradient(120deg,#ffed80 60%,#fffdd3 100%);
+      color: #a18408;
+      outline: none;
+      cursor: pointer;
+      min-width: 120px;
+      min-height: 48px;
+    }
+    .yes-btn.sunny {
+      background: linear-gradient(100deg,var(--sun) 70%,#fff9c4 100%);
+      color: #c67100;
+      box-shadow: 0 3px 16px 0 #e8ba37b3;
+      border: 2.5px solid #ffe082;
+      transform: scale(1.07) rotate(-2deg);
+    }
+    .yes-btn:active { transform: scale(.98);}
+    .no-btn {
+      font-family: inherit;
+      font-size: 1.15rem;
+      border: 1.2px solid #bdbdbd;
+      border-radius: var(--main-radius);
+      padding: 12px 25px;
+      background: #ffeeb3;
+      color: #7b7b7b;
+      cursor: pointer;
+      min-width: 90px;
+      min-height: 44px;
+      transition: all .15s;
+      position: relative;
+      left: 0;
+      top: 0;
+      opacity: 1;
+      z-index: 3;
+    }
+    .no-btn:active { transform: scale(0.98);}
+    .pvbar-container {
+      margin: 25px auto 8px auto;
+      width: 96%;
+      max-width: 340px;
+      height: 20px;
+      border-radius: 8px;
+      background: var(--pv-bg);
+      box-shadow: 0 1px 7px #e0e0e066;
+      overflow: hidden;
+      position: relative;
+      z-index:2;
+      margin-bottom: 21px;
+    }
+    .pvbar-fill {
+      height: 100%;
+      border-radius: 8px 0 0 8px;
+      background: var(--pv-fill);
+      transition: width .27s, background .24s;
+    }
+    .pvbar-fill.warn { background: var(--pv-warn);}
+    .pvbar-fill.danger { background: var(--pv-danger);}
+    .pvbar-label {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222;
+      top: -23px;
+      left:0;
+      letter-spacing:.08em;
+      z-index:2;
+    }
+    #answer {
+      margin-top: 15px;
+      padding: 18px 16px 16px 16px;
+      font-size: 1.85rem;
+      font-family: 'Great Vibes', cursive, serif;
+      text-align: center;
+      z-index: 2;
+      background: rgba(255,255,245,0.98);
+      border-radius: 22px;
+      box-shadow: 0 2px 8px rgb(210 200 80 / 10%);
+      line-height: 1.45;
+      min-height: 75px;
+      word-break: break-word;
+      display: inline-block;
+      width: 97%;
+      color: #ef9417;
+      position: relative;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+    }
+    #answer.error {
+      font-family: 'Great Vibes', cursive, serif;
+      color: #c67100;
+      background: rgba(255,241,193, 0.97);
+      font-weight: bold;
+      font-size: 1.8rem;
+      border: 2.5px solid #fac63a;
+      min-width: 320px;
+      width: 99%;
+      max-width: 95vw;
+      margin-bottom:0;
+      letter-spacing: 0.01em;
+      padding: 24px 8px 14px 8px;
+      line-height: 1.34;
+      text-align: center;
+      box-shadow:0 3px 15px #eecb8e53;
+      text-shadow: 1px 3px 6px #fffbe5,0 2px 16px #fffefd50;
+    }
+    @media (max-width:600px) {
+      h1 { font-size: 1.2rem !important; }
+      #answer, #answer.error { font-size: 1.20rem;}
+      .btns { gap:7px;}
+      .main-card { padding: 12px 4vw 13px 4vw; }
+    }
+    #fireworks-canvas {
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" id="countdown"></div>
+  <h1>Veux-tu être mon Valentin&nbsp;?</h1>
+  <div class="main-card">
+    <div class="pvbar-container">
+      <div class="pvbar-label" id="pvLabel"></div>
+      <div class="pvbar-fill" id="pvFill" style="width:100%"></div>
+    </div>
+    <div class="btns">
+      <button class="yes-btn" id="yesBtn">Oui</button>
+      <button class="no-btn" id="noBtn">Non</button>
+    </div>
+    <div id="answer"></div>
+  </div>
+  <canvas id="fireworks-canvas"></canvas>
+  <script>
+    // Compte à rebours avec 10 jours fixes
+    function updateCountdown() {
+      document.getElementById('countdown').textContent =
+        "J-10 pour une superbe Saint-Valentin 🌻🐧";
+    }
+    updateCountdown();
+
+    // PV BAR
+    let PV = 5, pvMax = 5;
+    const pvFill = document.getElementById('pvFill');
+    const pvLabel = document.getElementById('pvLabel');
+    function updatePVBar(change=0) {
+      PV = Math.max(0, Math.min(pvMax, PV+change));
+      pvFill.style.width = (PV/pvMax*100) + "%";
+      pvFill.className = "pvbar-fill" +
+        (PV <= 2 ? " danger" : (PV<=3 ? " warn" : ""));
+      pvLabel.textContent = `Tentatives de refus : ${pvMax-PV}/${pvMax}`;
+    }
+    updatePVBar(0);
+
+    // Boutons et réponses
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const answer = document.getElementById('answer');
+    const fireworksCanvas = document.getElementById('fireworks-canvas');
+    let fireworksActive = false;
+
+    yesBtn.classList.remove("sunny");
+    let accepted = false;
+    // Le bouton Non bouge TOUJOURS
+    noBtn.style.position = 'relative';
+    noBtn.style.left = '0px';
+    noBtn.style.top = '0px';
+
+    yesBtn.onclick = () => {
+      accepted = true;
+      yesBtn.classList.add("sunny");
+      answer.className = "";
+      answer.innerHTML = `Toutes mes félicitations !<br>
+      Tu es décidemment le meilleur des pingouins de toute la banquise ensoleillée !<br>
+      Prépare toi pour une superbe St Valentin avec ton tournesol préféré ! 🐧🌻`;
+      startFireworks();
+    };
+    noBtn.onmouseover = () => {
+      if(accepted) return;
+      // Bouge toujours MAIS reste visible dans la fenêtre, même si PV=0
+      const btnW = noBtn.offsetWidth, btnH = noBtn.offsetHeight;
+      const cardRect = document.querySelector('.main-card').getBoundingClientRect();
+      // Calculer l'espace libre dans la carte
+      const minL = cardRect.left;
+      const maxL = Math.max(minL, cardRect.right - btnW - 10);
+      const minT = cardRect.top;
+      const maxT = Math.max(minT, cardRect.bottom - btnH - 10);
+      let randX = Math.random() * (maxL - minL) + minL;
+      let randY = Math.random() * (maxT - minT) + minT;
+
+      // Contrainte dans la fenêtre pour toute sécurité
+      randX = Math.max(5, Math.min(randX, window.innerWidth - btnW - 5));
+      randY = Math.max(5, Math.min(randY, window.innerHeight - btnH - 5));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randX + 'px';
+      noBtn.style.top = randY + 'px';
+      noBtn.style.opacity = 1;
+
+      updatePVBar(-1);
+      if(PV === 0) {
+        answer.className = "error";
+        answer.innerHTML = `La banquise rigole : même gelée, tu ne pourras pas refuser ! 😄❤️<br>
+        Désolé, choisis plutôt « Oui »…`;
+      }
+    };
+    noBtn.onclick = () => {
+      alert("Impossible de décliner une aussi adorable proposition !");
+    };
+
+    // Sur sortie body et resize, remet le bouton "Non" en place
+    function resetNoBtn() {
+      noBtn.style.position = 'relative';
+      noBtn.style.left = '0px';
+      noBtn.style.top = '0px';
+      noBtn.style.opacity = 1;
+    }
+    document.body.addEventListener('mouseleave', resetNoBtn);
+    window.addEventListener('resize', resetNoBtn);
+
+    // Feux d'artifice
+    function randColor() {
+      const colors = ["#ffb300","#ffd700","#ff5722","#b3c100","#0fa3b1"];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+    function startFireworks() {
+      if (fireworksActive) return;
+      fireworksActive = true;
+      fireworksCanvas.width = window.innerWidth;
+      fireworksCanvas.height = window.innerHeight;
+      fireworksCanvas.style.display = "block";
+      let particles = [];
+      function explode(cx,cy,color) {
+        for(let i=0;i<38;i++) {
+          const angle = (i/38)*2*Math.PI;
+          particles.push({
+            x:cx,
+            y:cy,
+            velX:Math.cos(angle)*(1.5+Math.random()*2.2),
+            velY:Math.sin(angle)*(1.5+Math.random()*2.2),
+            alpha:1,
+            color:color
+          });
+        }
+      }
+      function loop() {
+        const ctx = fireworksCanvas.getContext('2d');
+        ctx.clearRect(0,0,fireworksCanvas.width,fireworksCanvas.height);
+        particles.forEach(p=>{
+          ctx.globalAlpha = Math.max(0,p.alpha);
+          ctx.beginPath();
+          ctx.arc(p.x,p.y,3+2*Math.random(),0,2*Math.PI);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          p.x += p.velX;
+          p.y += p.velY;
+          p.velY += 0.03;
+          p.velX *= 0.985;
+          p.velY *= 0.985;
+          p.alpha -= 0.014 + Math.random()*0.012;
+        });
+        particles = particles.filter(p=>p.alpha>0.04);
+        if(particles.length===0) {
+          setTimeout(()=>{
+            if(fireworksActive) triggerFirework();
+          }, 650);
+        }
+        if (fireworksActive && (particles.length>0 || fireworksLeft>0)) {
+          requestAnimationFrame(loop);
+        } else {
+          fireworksCanvas.style.display = "none";
+          fireworksActive = false;
+        }
+      }
+      let fireworksLeft = 3;
+      function triggerFirework() {
+        if(fireworksLeft<=0) return;
+        fireworksLeft--;
+        let cx = 120+Math.random()*(window.innerWidth-240);
+        let cy = 110+Math.random()*(window.innerHeight/2-120);
+        explode(cx, cy, randColor());
+        loop();
+      }
+      triggerFirework();
+    }
+  </script>
+</body>
+</html>
